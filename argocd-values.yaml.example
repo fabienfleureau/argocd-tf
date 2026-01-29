@@ -1,0 +1,68 @@
+# Example ArgoCD Helm values file
+# Copy to argocd-values.yaml and customize as needed
+
+# Global settings
+global:
+  image:
+    repository: quay.io/argoproj/argocd
+    tag: "v2.9.3"
+
+# Server configuration
+server:
+  replicas: 1
+  service:
+    type: LoadBalancer
+  extraArgs:
+    - --insecure  # Disable TLS (not recommended for production)
+  resources:
+    limits:
+      cpu: 500m
+      memory: 512Mi
+    requests:
+      cpu: 250m
+      memory: 256Mi
+
+# Repository server
+repoServer:
+  replicas: 1
+  resources:
+    limits:
+      cpu: 500m
+      memory: 512Mi
+    requests:
+      cpu: 250m
+      memory: 256Mi
+
+# Application controller
+controller:
+  replicas: 1
+  resources:
+    limits:
+      cpu: 1000m
+      memory: 1024Mi
+    requests:
+      cpu: 500m
+      memory: 512Mi
+
+# Redis configuration
+redis:
+  enabled: true
+  resources:
+    limits:
+      cpu: 200m
+      memory: 256Mi
+    requests:
+      cpu: 100m
+      memory: 128Mi
+
+# Dex (SSO) - disabled by default
+dex:
+  enabled: false
+
+# Notifications controller
+notifications:
+  enabled: true
+
+# ApplicationSet controller
+applicationSet:
+  enabled: true

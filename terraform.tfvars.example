@@ -1,0 +1,17 @@
+# Copy this file to terraform.tfvars and fill in your values
+
+# Qovery API token (get from https://console.qovery.com/platform/organization/api-tokens)
+qovery_api_token = "your-qovery-api-token-here"
+
+# Qovery environment ID (get from Qovery console URL or API)
+qovery_environment_id = "your-environment-id-here"
+
+# ArgoCD configuration
+argocd_name           = "argocd"
+argocd_chart_version  = "5.51.6"
+auto_deploy           = true
+timeout_sec           = 600
+
+# Resource allocation
+cpu_millicores = 500
+memory_mb      = 512
