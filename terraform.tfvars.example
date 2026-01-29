@@ -3,15 +3,15 @@
 # Qovery API token (get from https://console.qovery.com/platform/organization/api-tokens)
 qovery_api_token = "your-qovery-api-token-here"
 
+# Qovery organization ID (get from Qovery console URL or API)
+qovery_organization_id = "your-organization-id-here"
+
 # Qovery environment ID (get from Qovery console URL or API)
 qovery_environment_id = "your-environment-id-here"
 
 # ArgoCD configuration
 argocd_name           = "argocd"
+argocd_description    = "ArgoCD continuous delivery tool"
 argocd_chart_version  = "5.51.6"
 auto_deploy           = true
 timeout_sec           = 600
-
-# Resource allocation
-cpu_millicores = 500
-memory_mb      = 512

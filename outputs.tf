@@ -8,17 +8,7 @@ output "argocd_name" {
   value       = qovery_helm.argocd.name
 }
 
-output "argocd_status" {
-  description = "The deployment status of ArgoCD"
-  value       = qovery_helm.argocd.state
-}
-
-output "argocd_external_host" {
-  description = "External host for accessing ArgoCD"
-  value       = qovery_helm.argocd.external_host
-}
-
-output "argocd_internal_host" {
-  description = "Internal host for accessing ArgoCD"
-  value       = qovery_helm.argocd.internal_host
+output "helm_repository_id" {
+  description = "The ID of the Helm repository"
+  value       = qovery_helm_repository.argo.id
 }
