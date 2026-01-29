@@ -8,13 +8,13 @@ init: ## Initialize Terraform
 	terraform init
 
 plan: ## Show deployment plan
-	terraform plan
+	terraform plan -var-file=qovery.tfvars
 
 apply: ## Deploy ArgoCD
-	terraform apply
+	terraform apply -var-file=qovery.tfvars
 
 destroy: ## Destroy ArgoCD deployment
-	terraform destroy
+	terraform destroy -var-file=qovery.tfvars
 
 fmt: ## Format Terraform files
 	terraform fmt -recursive
@@ -29,11 +29,11 @@ clean: ## Clean Terraform state and cache
 	rm -f terraform.tfstate.backup
 
 setup: ## Setup configuration from example
-	@if [ ! -f terraform.tfvars ]; then \
-		cp terraform.tfvars.example terraform.tfvars; \
-		echo "Created terraform.tfvars from example. Please edit with your values."; \
+	@if [ ! -f qovery.tfvars ]; then \
+		cp terraform.tfvars.example qovery.tfvars; \
+		echo "Created qovery.tfvars from example. Please edit with your values."; \
 	else \
-		echo "terraform.tfvars already exists."; \
+		echo "qovery.tfvars already exists."; \
 	fi
 
 check: fmt validate ## Format and validate configuration

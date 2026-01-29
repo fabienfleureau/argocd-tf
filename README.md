@@ -15,10 +15,11 @@ This Terraform project deploys ArgoCD to a Kubernetes cluster managed by Qovery 
 Copy the example variables file and fill in your values:
 
 ```bash
-cp terraform.tfvars.example terraform.tfvars
+cp terraform.tfvars.example qovery.tfvars
+# Or use: make setup
 ```
 
-Edit `terraform.tfvars` and set:
+Edit `qovery.tfvars` and set:
 - `qovery_api_token`: Your Qovery API token
 - `qovery_environment_id`: Your Qovery environment ID
 
@@ -30,19 +31,22 @@ To find your environment ID:
 ### 2. Initialize Terraform
 
 ```bash
-terraform init
+make init
+# Or: terraform init
 ```
 
 ### 3. Review the Plan
 
 ```bash
-terraform plan
+make plan
+# Or: terraform plan -var-file=qovery.tfvars
 ```
 
 ### 4. Deploy ArgoCD
 
 ```bash
-terraform apply
+make apply
+# Or: terraform apply -var-file=qovery.tfvars
 ```
 
 ### 5. Access ArgoCD
@@ -68,7 +72,7 @@ Default credentials:
 
 ### Resource Allocation
 
-Adjust CPU and memory in `terraform.tfvars`:
+Adjust CPU and memory in `qovery.tfvars`:
 
 ```hcl
 cpu_millicores = 1000  # 1 CPU core
@@ -95,7 +99,7 @@ redis:
 
 ### ArgoCD Chart Version
 
-Update the chart version in `terraform.tfvars`:
+Update the chart version in `qovery.tfvars`:
 
 ```hcl
 argocd_chart_version = "5.51.6"  # Check https://artifacthub.io/packages/helm/argo/argo-cd for versions
@@ -117,7 +121,7 @@ terraform output argocd_internal_host   # Internal URL
 
 To update ArgoCD configuration or version:
 
-1. Modify `terraform.tfvars` or `main.tf`
+1. Modify `qovery.tfvars` or `main.tf`
 2. Run `terraform plan` to review changes
 3. Apply with `terraform apply`
 
@@ -141,7 +145,7 @@ If you get authentication errors:
 ### Deployment Timeouts
 
 If deployment times out:
-- Increase `timeout_sec` in `terraform.tfvars`
+- Increase `timeout_sec` in `qovery.tfvars`
 - Check cluster has sufficient resources
 - Review Qovery console for deployment logs
 
